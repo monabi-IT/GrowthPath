@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>مسیر رشد | Growth Path</title>
+<meta name="description" content="بازی آموزشی مسیر رشد با الهام از Snake برای یادگیری عوامل موفقیت و شکست در رشد فردی دانشجویان">
+<meta name="theme-color" content="#123a25">
+<meta name="color-scheme" content="dark light">
+
+<!-- PWA / iOS -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مسیر رشد">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="مسیر رشد | Growth Path">
+<meta property="og:description" content="بازی آموزشی رشد و توسعه فردی دانشجویان">
+<meta property="og:image" content="icons/icon-512.svg">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🌱</div>
+      <div>
+        <h1 data-i18n="title">مسیر رشد</h1>
+        <p class="subtitle" data-i18n="subtitle">بازی آموزشی رشد و توسعه فردی دانشجویان</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="hud" aria-label="Game statistics">
+    <div class="stat">
+      <span class="label" data-i18n="score">امتیاز</span>
+      <span class="value" id="val-score">0</span>
+    </div>
+    <div class="stat">
+      <span class="label" data-i18n="best">بهترین</span>
+      <span class="value" id="val-best">0</span>
+    </div>
+    <div class="stat">
+      <span class="label" data-i18n="length">طول جوانه</span>
+      <span class="value" id="val-len">4</span>
+    </div>
+    <div class="stat">
+      <span class="label" data-i18n="left">جوانه‌های باقی‌مانده</span>
+      <span class="value" id="val-left">10</span>
+    </div>
+    <div class="stat grow">
+      <span class="label" data-i18n="growth">درصد رشد فردی</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="growth-bar">
+        <div class="bar-fill" id="bar-fill"></div>
+        <span class="bar-text" id="bar-text">0%</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="board-wrap" id="board-wrap">
+    <canvas id="game" aria-label="بازی مسیر رشد — با کلیدهای جهت‌دار جوانه را هدایت کنید" role="img"></canvas>
+    <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="ov-title">
+      <div class="overlay-card">
+        <h2 id="ov-title"></h2>
+        <p id="ov-text"></p>
+        <button id="ov-btn" type="button"></button>
+      </div>
+    </div>
+  </main>
+
+  <div class="message" id="message" role="status" aria-live="polite"></div>
+
+  <section class="controls" aria-label="Game controls">
+    <label class="field">
+      <span data-i18n="theme">تم</span>
+      <select id="theme-select" aria-label="Theme"></select>
+    </label>
+
+    <label class="field">
+      <span data-i18n="language">زبان</span>
+      <select id="lang-select" aria-label="Language">
+        <option value="fa">فارسی</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+
+    <label class="field">
+      <span data-i18n="speed">سرعت</span>
+      <input type="range" id="speed" min="4" max="14" step="1" value="7" aria-label="Speed">
+      <span id="speed-val">7</span>
+    </label>
+
+    <button id="install-btn" type="button" data-i18n="install" hidden>نصب اپلیکیشن</button>
+    <button id="pause-btn" type="button" aria-pressed="false">توقف</button>
+    <button id="restart-btn" type="button" data-i18n="restart">شروع مجدد</button>
+  </section>
+
+</div>
+
+<script src="themes.js"></script>
+<script src="i18n.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
